@@ -7,7 +7,7 @@ Catalyst-File-ID: urn:uuid:18ddd036-c6a2-480a-bc74-b2994d6e1842
 
 # Repository Lifecycle Contract
 
-Status: Draft implementation contract
+Status: Adopted implementation contract
 
 ## Purpose
 
