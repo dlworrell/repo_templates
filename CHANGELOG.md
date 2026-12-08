@@ -14,6 +14,14 @@ This project follows semantic versioning once the first tagged release is create
   `git push`, implementing AES-DEV-001-R005 (Catylist ADR-0006 rule 5). The
   `project_zero` template (now 0.2.0) distributes the helper, and the checkout
   no longer persists credentials.
+- `shared/github/workflows/aes-sec-001-governance.yml` now runs on pushes to
+  `dev-daily` and `fitment` as well as `main`, following the Catylist ADR-0013
+  branch model, and stays byte-identical to this repository's own copy.
+  Repositories that copy it get the governance check on those integration
+  branches. A repository without them is unaffected, because a push trigger for
+  a branch that does not exist never fires, so it need not create the branches
+  just for this workflow. See "Daily, Fitment and Release Branches" in
+  `README.md` to adopt the branch model.
 
 ### Added
 
