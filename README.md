@@ -135,6 +135,13 @@ byte-identical. Generated repositories install either shared configuration as
 reusable control at `@main`, reports review-required primitives as warnings,
 and blocks the adopted AES-SEC-001 banned APIs.
 
+The workflow runs on every pull request and on pushes to `main`, `dev-daily`
+and `fitment`, the Catylist ADR-0013 branches described above. A repository
+that has adopted ADR-0013 gets the check on its integration branches with no
+change. A repository that has not can copy the workflow unchanged: a push
+trigger for a branch that does not exist never fires, so there is no need to
+create `dev-daily` or `fitment` only for this workflow.
+
 ## Versioning
 
 Templates are versioned like software. Projects created from a template should record the source template name and version in their project charter or README.
