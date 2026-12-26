@@ -1,0 +1,48 @@
+# Repository manifest (AES-003). Governance: dlworrell/Catylist.
+manifest_version: 1.0.0
+
+repository:
+  id: "repo_templates"
+  name: "Example Library"
+  full_name: dlworrell/repo_templates
+  owner: "dlworrell"
+  # Say what the repository is for once that is decided.
+  role: undecided
+  ownership: project-owned
+  # An AES-001 lifecycle state.
+  lifecycle: project-zero
+  primary_branch: main
+  issue_tracker: https://github.com/dlworrell/repo_templates/issues
+
+documentation:
+  authority: local
+  roots:
+    - README.md
+    - docs
+
+governance:
+  authority_repository: dlworrell/Catylist
+  standards_repository: dlworrell/AES
+  managed_by: dlworrell/AEMS
+  # Unresolved: repository.class and governance.inventory_revision come from the
+  # Catylist inventory entry. Add them when the repository is listed there
+  # (dlworrell/Catylist#18).
+
+standards:
+  applicable:
+    - AES-002
+    - AES-003
+    - AES-BLD-001
+    - AES-DEV-001
+    - AES-SEC-001
+
+project_zero:
+  # AES-002. Raise the state only when its evidence exists.
+  state: UNINITIALIZED
+  accepted_deferrals: []
+
+automation:
+  enabled_modules:
+    - build-parity
+    - inventory
+    - manifest-validation

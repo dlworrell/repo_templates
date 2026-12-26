@@ -1,0 +1,16 @@
+{
+  "c_library": {
+    "PROJECT_NAME": "Example Library",
+    "PROJECT_SLUG": "example_library",
+    "PROJECT_DESCRIPTION": "A small C library made from the c_library template.",
+    "GITHUB_OWNER": "dlworrell",
+    "REPOSITORY_NAME": "repo_templates"
+  },
+  "c_application": {
+    "PROJECT_NAME": "Example App",
+    "PROJECT_SLUG": "example_app",
+    "PROJECT_DESCRIPTION": "A small C program made from the c_application template.",
+    "GITHUB_OWNER": "dlworrell",
+    "REPOSITORY_NAME": "repo_templates"
+  }
+}

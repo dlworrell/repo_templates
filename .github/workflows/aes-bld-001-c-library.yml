@@ -1,0 +1,26 @@
+name: AES-BLD-001 c library template
+
+# One workflow for each example: the AEMS jobs name their artifacts by run.
+on:
+  pull_request:
+    paths: &paths
+      - '.github/workflows/aes-bld-001-c-library.yml'
+      - 'examples/c_library/**'
+      - 'examples/values.json'
+      - 'shared/**'
+      - 'templates/c_library/**'
+      - 'tools/new_project.py'
+  push:
+    branches: [main, dev-daily, fitment]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-parity:
+    uses: dlworrell/AEMS/.github/workflows/aes-bld-001-distributed.yml@main
+    with:
+      repository_subpath: examples/c_library
+      strict: true

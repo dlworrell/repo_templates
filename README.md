@@ -29,11 +29,20 @@ Each template should provide:
 
 The first production milestone is `repo_templates` v1.0.
 
+Working project templates:
+
+- [`c_library`](templates/c_library/README.md): a C23 static library.
+- [`c_application`](templates/c_application/README.md): a C23 command-line
+  program.
+
+Both build independently with CMake and with GNU Autotools, under AES-BLD-001.
+[`examples/`](examples/README.md) holds one generated copy of each, which CI
+builds and tests. Create a project with `tools/new_project.py`; the template
+READMEs show the command.
+
 Planned templates:
 
 - `company` — organization, business, and governance repositories.
-- `c_library` — C23 static/shared library projects.
-- `c_application` — C23 application projects.
 - `documentation` — documentation-only repositories.
 
 Future templates may include C++, Python, iOS, embedded firmware, FPGA, web services, research projects, and hardware projects.
@@ -51,10 +60,15 @@ Available governance scaffolds:
   and `.gitmessage`, which check and fix a clone's local Git setup (signing,
   tracking, merge-based pulls) as the AEMS Git workflow prompt describes.
 
+- [`project_zero`](templates/project_zero/README.md): the Project Zero
+  workflow, engine and verified-commit publisher.
+- [`repository_manifest`](templates/repository_manifest/README.md): a starting
+  `aes-manifest.yaml` under AES-003, with the undecided fields marked.
+
 These scaffolds require explicit parameter replacement and project evidence;
 their presence does not establish adoption, verification or production readiness.
 
-## Proposed Layout
+## Layout
 
 ```text
 repo_templates/
@@ -75,12 +89,14 @@ repo_templates/
 │   ├── c_application/
 │   └── documentation/
 ├── scripts/
+├── tools/
 └── examples/
 ```
 
 ## Placeholder Tokens
 
-Templates use double-brace placeholders to be replaced by future tooling:
+Templates use double-brace placeholders. `tools/new_project.py` fills in the ones
+that the C templates use, and stops if any is left:
 
 ```text
 {{PROJECT_NAME}}

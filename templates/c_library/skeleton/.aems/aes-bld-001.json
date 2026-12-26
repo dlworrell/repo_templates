@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "AES-BLD-001",
+  "repository": "{{GITHUB_OWNER}}/{{REPOSITORY_NAME}}",
+  "applicability": "active-native",
+  "profile_document": "docs/engineering/AES-BLD-001-toolchain-profile.md",
+  "waiver_log": ".aems/aes-bld-001-waivers.json",
+  "authority": {
+    "repository": "dlworrell/AES",
+    "requirement_source": "standards/AES-BLD-001-native-build-toolchain-and-distribution-parity.md"
+  },
+  "independent_frontends": true,
+  "no_hidden_build": true,
+  "tools": {
+    "required": [
+      "cmake",
+      "ctest",
+      "clang",
+      "clang-tidy",
+      "llvm-ar",
+      "llvm-ranlib",
+      "llvm-nm",
+      "llvm-objdump",
+      "llvm-cov",
+      "llvm-profdata",
+      "ld.lld",
+      "gcc",
+      "ar",
+      "ranlib",
+      "nm",
+      "objdump",
+      "ld",
+      "autoconf",
+      "automake",
+      "libtoolize",
+      "make",
+      "pkg-config"
+    ],
+    "minimum_versions": {
+      "cmake": "3.21",
+      "ctest": "matching CMake release",
+      "clang": "18",
+      "clang-tidy": "18",
+      "llvm-ar": "18",
+      "llvm-ranlib": "18",
+      "llvm-nm": "18",
+      "llvm-objdump": "18",
+      "llvm-cov": "18",
+      "llvm-profdata": "18",
+      "ld.lld": "18",
+      "gcc": "13",
+      "ar": "2.42",
+      "ranlib": "2.42",
+      "nm": "2.42",
+      "objdump": "2.42",
+      "ld": "2.42",
+      "autoconf": "2.69",
+      "automake": "1.16",
+      "libtoolize": "2.4",
+      "make": "4.0",
+      "pkg-config": "0.29"
+    },
+    "bindings": {
+      "clang": {
+        "compiler": "clang",
+        "archiver": "llvm-ar",
+        "archive_indexer": "llvm-ranlib",
+        "symbol_inspector": "llvm-nm",
+        "object_inspector": "llvm-objdump",
+        "linker": "ld.lld"
+      },
+      "gcc": {
+        "compiler": "gcc",
+        "archiver": "ar",
+        "archive_indexer": "ranlib",
+        "symbol_inspector": "nm",
+        "object_inspector": "objdump",
+        "linker": "ld"
+      }
+    }
+  },
+  "build": {
+    "kind": "c-library",
+    "language_standards": [
+      "c23"
+    ],
+    "production_sources": [
+      "src/library.c"
+    ],
+    "normative_tests": [
+      {
+        "id": "unit",
+        "source": "tests/test_library.c",
+        "cmake": "{{PROJECT_SLUG}}_test",
+        "autotools": "tests/{{PROJECT_SLUG}}_test"
+      }
+    ],
+    "consumer_sources": [
+      "consumer/consumer.c"
+    ],
+    "option_mappings": [
+      {
+        "id": "warnings-as-errors",
+        "cmake": "{{PROJECT_SLUG_UPPER}}_WARNINGS_AS_ERRORS",
+        "autotools": "--enable-warnings-as-errors",
+        "default": true
+      }
+    ],
+    "pkg_config": {
+      "name": "{{PROJECT_SLUG}}",
+      "path": "{{PROJECT_SLUG}}.pc.in"
+    },
+    "release_capable": true,
+    "generated_paths": [
+      "build",
+      "autom4te.cache"
+    ],
+    "offline_after_bootstrap": true
+  },
+  "cmake": {
+    "minimum_version": "3.21",
+    "binary_dirs": {
+      "clang": "build/cmake-clang",
+      "gcc": "build/cmake-gcc",
+      "sanitizers": "build/cmake-clang-sanitizers"
+    },
+    "presets": {
+      "clang": "aes-clang",
+      "gcc": "aes-gcc",
+      "sanitizers": "aes-clang-sanitizers"
+    }
+  },
+  "autotools": {
+    "bootstrap": [
+      "autoreconf",
+      "-fvi"
+    ],
+    "out_of_tree": true,
+    "compilers": [
+      "gcc",
+      "clang",
+      "make"
+    ],
+    "uninstall": true,
+    "distcheck": true
+  },
+  "parity": {
+    "expected_install_paths": [
+      "include/{{PROJECT_SLUG}}/{{PROJECT_SLUG}}.h",
+      "lib/lib{{PROJECT_SLUG}}.a",
+      "lib/pkgconfig/{{PROJECT_SLUG}}.pc"
+    ],
+    "metadata_exclusions": [
+      "lib/lib{{PROJECT_SLUG}}.la"
+    ],
+    "symbol_check": true,
+    "symbol_tools": {
+      "cmake": "llvm-nm",
+      "autotools": "nm"
+    }
+  },
+  "ci": {
+    "workflow": ".github/workflows/aes-bld-001.yml",
+    "jobs": [
+      "cmake-clang",
+      "cmake-gcc",
+      "autotools-gcc",
+      "autotools-clang",
+      "clang-tidy",
+      "clang-sanitizers",
+      "install-parity",
+      "distcheck"
+    ],
+    "evidence_output": "build/aems/aes-bld-001/evidence.json"
+  }
+}

@@ -1,0 +1,22 @@
+# Build output
+/build/
+/.cache/
+
+# Per-user settings
+/CMakeUserPresets.json
+**/.claude/settings.local.json
+
+# Written by autoreconf, configure or make
+/Makefile
+/Makefile.in
+/aclocal.m4
+/autom4te.cache/
+/build-aux/compile
+/build-aux/depcomp
+/build-aux/install-sh
+/build-aux/missing
+/build-aux/test-driver
+/config.log
+/config.status
+/configure
+*~

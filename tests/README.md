@@ -22,3 +22,5 @@ Future template-specific fixtures should be added here when they require reposit
 `test_rulesets.py` validates the shared ruleset definitions in `rulesets/` through `tools/verify_rulesets.py`. Run it with `python3 -m unittest discover -s tests`.
 
 Tests shall remain deterministic, portable to a clean GitHub Actions runner, and free of private infrastructure dependencies.
+
+`test_native_templates.py` covers the C templates and `tools/new_project.py`: a fresh copy equals `examples/`, two copies are identical, no placeholder is left, bad values are refused and existing files are never overwritten. Building the examples is the job of the two `aes-bld-001-*` workflows.
