@@ -25,6 +25,7 @@ This project follows semantic versioning once the first tagged release is create
 
 ### Added
 
+- `aes-manifest.yaml`, this repository's own AES-003 manifest.
 - `c_library` and `c_application` 0.2.0: working C23 projects with independent
   CMake and Autotools builds under AES-BLD-001, replacing the README-only stubs
   (#5). `tools/new_project.py` creates a project from either one, `examples/`

@@ -26,7 +26,7 @@ governance:
   managed_by: dlworrell/AEMS
   # Unresolved: repository.class and governance.inventory_revision come from the
   # Catylist inventory entry. Add them when the repository is listed there
-  # (dlworrell/Catylist#18).
+  # (Catylist ADR-0022).
 
 standards:
   # List only what applies.

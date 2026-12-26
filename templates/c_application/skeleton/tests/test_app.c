@@ -39,6 +39,21 @@ static void check_run(int argc, char *const argv[], int status,
     }
 }
 
+/* A stream open only for reading refuses the output. */
+static void check_unwritable_output(void)
+{
+    char name[] = "{{PROJECT_SLUG}}";
+    FILE *out = fopen("/dev/null", "r");
+
+    if (out == nullptr) {
+        check(false, "/dev/null is available");
+        return;
+    }
+    check({{PROJECT_SLUG}}_run(1, (char *[]){name, nullptr}, out, stderr) == 1,
+          "reports output that cannot be written");
+    (void)fclose(out);
+}
+
 int main(void)
 {
     char name[] = "{{PROJECT_SLUG}}";
@@ -52,6 +67,7 @@ int main(void)
               "prints its version");
     check_run(2, (char *[]){name, wrong, nullptr}, 2, "",
               "refuses an unknown option");
+    check_unwritable_output();
 
     return failures == 0 ? 0 : 1;
 }

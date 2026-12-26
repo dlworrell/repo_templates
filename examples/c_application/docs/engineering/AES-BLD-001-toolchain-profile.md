@@ -14,6 +14,8 @@ in step.
   binary tools and LLD. Clang and clang-tidy use the same major version.
 - Portability path: Autoconf 2.69, Automake 1.16, GNU Make 4.0 and GCC 13, or
   newer, with GNU binutils.
+- Libtool 2.4 and pkg-config 0.29 are in the machine-readable list because the
+  AES-BLD-001 check needs the same list everywhere. This application uses neither.
 - CI records the exact version of every tool in its evidence.
 
 CMake 3.21 is the first release that knows C23. The Autotools path passes

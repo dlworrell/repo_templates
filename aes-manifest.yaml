@@ -1,0 +1,40 @@
+# Repository manifest (AES-003). Governance: dlworrell/Catylist.
+manifest_version: 1.0.0
+
+repository:
+  id: repo_templates
+  name: repo_templates
+  full_name: dlworrell/repo_templates
+  owner: dlworrell
+  class: control-plane
+  role: canonical-repository-templates-and-lifecycle-workflows
+  ownership: project-owned
+  lifecycle: active
+  primary_branch: main
+  issue_tracker: https://github.com/dlworrell/repo_templates/issues
+
+documentation:
+  authority: local
+  roots:
+    - README.md
+    - docs
+    - examples
+
+governance:
+  authority_repository: dlworrell/Catylist
+  inventory_revision: 1
+  standards_repository: dlworrell/AES
+  managed_by: dlworrell/AEMS
+
+standards:
+  applicable:
+    - AES-002
+    - AES-003
+    - AES-BLD-001
+    - AES-DEV-001
+    - AES-SEC-001
+    - AES-SEC-003
+
+project_zero:
+  state: METADATA
+  accepted_deferrals: []
