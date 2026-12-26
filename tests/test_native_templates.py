@@ -1,7 +1,10 @@
 """The C templates produce complete, repeatable projects."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -28,8 +31,11 @@ class NativeTemplateTests(unittest.TestCase):
             with self.subTest(template=template):
                 files = new_project.render(template, example_values(template))
                 example = ROOT / "examples" / template
-                # Compare what is expected, so local build output is not a difference.
-                self.assertEqual({t for t in files if not (example / t).is_file()}, set())
+                # Everything Git tracks or would add; ignored build output is not a difference.
+                present = subprocess.run(
+                    ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                    cwd=example, check=True, capture_output=True, text=True).stdout.split("\0")
+                self.assertEqual({t for t in present if t and (example / t).is_file()}, set(files))
                 for target, text in files.items():
                     self.assertEqual((example / target).read_text(), text, target)
 
@@ -77,6 +83,25 @@ class NativeTemplateTests(unittest.TestCase):
             with self.assertRaises(new_project.TemplateError):
                 new_project.write({"README.md": "new"}, Path(temporary))
             self.assertEqual(tree(Path(temporary)), {"README.md": "mine"})
+
+    def run_main(self, destination, *settings):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = new_project.main(["c_library", str(destination), *(a for s in settings for a in ("--set", s))])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_command_creates_a_project_or_writes_nothing(self):
+        settings = [f"{name}={value}" for name, value in example_values("c_library").items()]
+        with tempfile.TemporaryDirectory() as temporary:
+            for bad in ("PROJECT_SLUG", settings[0]):
+                with self.subTest(bad=bad):
+                    code, out, err = self.run_main(Path(temporary) / "refused", *settings, bad)
+                    self.assertEqual((code, out), (2, ""))
+                    self.assertIn("expected each NAME=VALUE once", err)
+                    self.assertFalse((Path(temporary) / "refused").exists())
+            code, out, err = self.run_main(Path(temporary) / "made", *settings)
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn(f"Created {len(tree(Path(temporary) / 'made'))} files", out)
 
     def test_manifest_scaffold_claims_nothing(self):
         text = (ROOT / "templates/repository_manifest/aes-manifest.yaml").read_text()
