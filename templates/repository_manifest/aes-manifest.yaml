@@ -1,0 +1,41 @@
+# Repository manifest (AES-003). Governance: dlworrell/Catylist.
+manifest_version: 1.0.0
+
+repository:
+  id: "{{REPOSITORY_NAME}}"
+  name: "{{PROJECT_NAME}}"
+  full_name: {{GITHUB_OWNER}}/{{REPOSITORY_NAME}}
+  owner: "{{GITHUB_OWNER}}"
+  # Say what the repository is for once that is decided.
+  role: undecided
+  ownership: project-owned
+  # An AES-001 lifecycle state.
+  lifecycle: project-zero
+  primary_branch: main
+  issue_tracker: https://github.com/{{GITHUB_OWNER}}/{{REPOSITORY_NAME}}/issues
+
+documentation:
+  authority: local
+  roots:
+    - README.md
+    - docs
+
+governance:
+  authority_repository: dlworrell/Catylist
+  standards_repository: dlworrell/AES
+  managed_by: dlworrell/AEMS
+  # Unresolved: repository.class and governance.inventory_revision come from the
+  # Catylist inventory entry. Add them when the repository is listed there
+  # (dlworrell/Catylist#18).
+
+standards:
+  # List only what applies.
+  applicable:
+    - AES-002
+    - AES-003
+    - AES-DEV-001
+
+project_zero:
+  # AES-002. Raise the state only when its evidence exists.
+  state: UNINITIALIZED
+  accepted_deferrals: []

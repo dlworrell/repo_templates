@@ -25,6 +25,14 @@ This project follows semantic versioning once the first tagged release is create
 
 ### Added
 
+- `c_library` and `c_application` 0.2.0: working C23 projects with independent
+  CMake and Autotools builds under AES-BLD-001, replacing the README-only stubs
+  (#5). `tools/new_project.py` creates a project from either one, `examples/`
+  keeps a generated copy of each, and CI runs every AES-BLD-001 job on both.
+- `repository_manifest`: a starting `aes-manifest.yaml` (#13).
+- Project Zero template guide: installing, the version pin, and what the
+  verified-commit publisher refuses (#1, #13).
+
 - Governed project-scope and agent-instruction scaffolds for Catylist #26,
   citing ADR-0004/0005, with read-only CI wiring, visible unconfigured failure
   and ignored personal agent settings.

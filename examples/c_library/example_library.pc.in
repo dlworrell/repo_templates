@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: example_library
+Description: A small C library made from the c_library template.
+Version: @PACKAGE_VERSION@
+Libs: -L${libdir} -lexample_library
+Cflags: -I${includedir}
