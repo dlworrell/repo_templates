@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: {{PROJECT_SLUG}}
+Description: {{PROJECT_DESCRIPTION}}
+Version: @PACKAGE_VERSION@
+Libs: -L${libdir} -l{{PROJECT_SLUG}}
+Cflags: -I${includedir}

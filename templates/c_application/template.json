@@ -1,0 +1,98 @@
+{
+  "template_id": "c_application",
+  "version": "0.2.0",
+  "description": "C23 command-line application with independent CMake and Autotools builds under AES-BLD-001.",
+  "files": [
+    {
+      "source": "templates/c_application/skeleton/.aems/aes-bld-001.json",
+      "target": ".aems/aes-bld-001.json"
+    },
+    {
+      "source": "templates/c_application/skeleton/.aems/aes-bld-001-waivers.json",
+      "target": ".aems/aes-bld-001-waivers.json"
+    },
+    {
+      "source": "shared/config/clang-tidy-aes-sec-001.yml",
+      "target": ".clang-tidy"
+    },
+    {
+      "source": "templates/c_application/skeleton/.github/workflows/aes-bld-001.yml",
+      "target": ".github/workflows/aes-bld-001.yml"
+    },
+    {
+      "source": "shared/github/workflows/aes-sec-001-governance.yml",
+      "target": ".github/workflows/aes-sec-001-governance.yml"
+    },
+    {
+      "source": "templates/c_application/skeleton/gitignore",
+      "target": ".gitignore"
+    },
+    {
+      "source": "templates/c_application/skeleton/CHANGELOG.md",
+      "target": "CHANGELOG.md"
+    },
+    {
+      "source": "templates/c_application/skeleton/CMakeLists.txt",
+      "target": "CMakeLists.txt"
+    },
+    {
+      "source": "templates/c_application/skeleton/CMakePresets.json",
+      "target": "CMakePresets.json"
+    },
+    {
+      "source": "templates/c_application/skeleton/Makefile.am",
+      "target": "Makefile.am"
+    },
+    {
+      "source": "templates/c_application/skeleton/README.md",
+      "target": "README.md"
+    },
+    {
+      "source": "templates/c_application/skeleton/aes-manifest.yaml",
+      "target": "aes-manifest.yaml"
+    },
+    {
+      "source": "templates/c_application/skeleton/configure.ac",
+      "target": "configure.ac"
+    },
+    {
+      "source": "templates/c_application/skeleton/keep",
+      "target": "build-aux/.gitkeep"
+    },
+    {
+      "source": "templates/c_application/skeleton/keep",
+      "target": "m4/.gitkeep"
+    },
+    {
+      "source": "templates/c_application/skeleton/include/app.h",
+      "target": "include/{{PROJECT_SLUG}}/app.h"
+    },
+    {
+      "source": "templates/c_application/skeleton/src/app.c",
+      "target": "src/app.c"
+    },
+    {
+      "source": "templates/c_application/skeleton/src/main.c",
+      "target": "src/main.c"
+    },
+    {
+      "source": "templates/c_application/skeleton/tests/test_app.c",
+      "target": "tests/test_app.c"
+    },
+    {
+      "source": "templates/c_application/skeleton/docs/engineering/AES-BLD-001-toolchain-profile.md",
+      "target": "docs/engineering/AES-BLD-001-toolchain-profile.md"
+    },
+    {
+      "source": "templates/c_application/skeleton/docs/engineering/AES-SEC-001-waivers.md",
+      "target": "docs/engineering/AES-SEC-001-waivers.md"
+    },
+    {
+      "source": "shared/docs/SECURE-C-CXX.md",
+      "target": "docs/engineering/SECURE-C-CXX.md"
+    }
+  ],
+  "post_install": {
+    "manual_configuration": "Choose a license, replace the example code, set repository.role in aes-manifest.yaml, and add ADR-0000 and the agent files from their templates."
+  }
+}
