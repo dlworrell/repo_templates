@@ -1,43 +1,39 @@
-# PROJECT_NAME
+<!--
+SPDX-FileCopyrightText: 2026 Donovan Worrell and Just a Geek LLC
 
-PROJECT_DESCRIPTION
+SPDX-License-Identifier: Apache-2.0
+Catalyst-File-ID: urn:uuid:c971ffaf-1deb-4b9a-860b-3ced861c313e
+-->
 
-This is the C23 library repository template.
+# C library template
 
-## Repository Type
+Template: `c_library`, version 0.2.0
 
-Template: c_library
-Template version: 0.1.0
-
-## Intended Use
-
-Use this template for portable C libraries built with CMake and tested with CTest.
-
-## Standard Contents
-
-- README.md
-- LICENSE
-- CHANGELOG.md
-- CONTRIBUTING.md
-- SECURITY.md
-- CODE_OF_CONDUCT.md
-- CMakeLists.txt
-- include/
-- src/
-- tests/
-- examples/
-- docs/
-- cmake/
-- .github/
-
-## Build
+A small, working C23 static library that builds two independent ways, with CMake and
+with GNU Autotools, as
+[AES-BLD-001](https://github.com/dlworrell/AES/blob/main/standards/AES-BLD-001-native-build-toolchain-and-distribution-parity.md)
+requires. Its CI calls the AEMS checks for that standard and for AES-SEC-001.
 
 ```sh
-cmake -S . -B build -G Ninja
-cmake --build build
-ctest --test-dir build
+python3 tools/new_project.py c_library ../my_project \
+    --set PROJECT_NAME="My Project" \
+    --set PROJECT_SLUG=my_project \
+    --set PROJECT_DESCRIPTION="What it does, in one line" \
+    --set GITHUB_OWNER=my-account
 ```
 
-## License
+| Value | Meaning | If left out |
+|---|---|---|
+| `PROJECT_NAME` | The name people read | Required |
+| `PROJECT_SLUG` | The name in code and file names: lower-case letters, digits and `_` | Required |
+| `PROJECT_DESCRIPTION` | One line of plain text | Required |
+| `GITHUB_OWNER` | The GitHub account | Required |
+| `REPOSITORY_NAME` | The GitHub repository | The slug |
+| `VERSION` | The first version | 0.1.0 |
 
-LICENSE_NAME
+[`examples/c_library`](../../examples/c_library/) is the result for one set of values. CI
+runs every AES-BLD-001 job on it.
+
+The template adds no license, `ADR-0000` or agent files. Choose a license, and take
+the others from [`adr`](../adr/README.md) and
+[`agent_instructions`](../agent_instructions/README.md).
