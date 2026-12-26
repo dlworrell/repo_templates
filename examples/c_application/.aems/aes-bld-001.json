@@ -32,9 +32,7 @@
       "ld",
       "autoconf",
       "automake",
-      "libtoolize",
-      "make",
-      "pkg-config"
+      "make"
     ],
     "minimum_versions": {
       "cmake": "3.21",
@@ -56,9 +54,7 @@
       "ld": "2.42",
       "autoconf": "2.69",
       "automake": "1.16",
-      "libtoolize": "2.4",
-      "make": "4.0",
-      "pkg-config": "0.29"
+      "make": "4.0"
     },
     "bindings": {
       "clang": {
