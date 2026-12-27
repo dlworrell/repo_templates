@@ -158,6 +158,16 @@ change. A repository that has not can copy the workflow unchanged: a push
 trigger for a branch that does not exist never fires, so there is no need to
 create `dev-daily` or `fitment` only for this workflow.
 
+## Catylist Conformance
+
+A repository in the Catylist inventory copies
+`shared/github/workflows/catylist-conformance.yml` to
+`.github/workflows/catylist-conformance.yml`. It calls the AEMS check that
+compares the manifest, scopes, rulesets and commit signatures with the
+inventory entry. It is report-only, so it never blocks a merge. The AEMS commit
+appears twice, and both must be the same when you update it. This repository's
+own copy is byte-identical.
+
 ## Versioning
 
 Templates are versioned like software. Projects created from a template should record the source template name and version in their project charter or README.
