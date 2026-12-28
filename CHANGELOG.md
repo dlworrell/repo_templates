@@ -26,6 +26,8 @@ This project follows semantic versioning once the first tagged release is create
 ### Added
 
 - `aes-manifest.yaml`, this repository's own AES-003 manifest.
+- `shared/github/workflows/catylist-conformance.yml`, a report-only caller of
+  the AEMS check against the Catylist inventory (Catylist issue 23).
 - `c_library` and `c_application` 0.2.0: working C23 projects with independent
   CMake and Autotools builds under AES-BLD-001, replacing the README-only stubs
   (#5). `tools/new_project.py` creates a project from either one, `examples/`
