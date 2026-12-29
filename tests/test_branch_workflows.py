@@ -37,6 +37,17 @@ class BranchWorkflowTests(unittest.TestCase):
             for ref in re.findall(r"uses: ([^\s]+)", (WORKFLOWS / name).read_text()):
                 self.assertRegex(ref, r"@[0-9a-f]{40}$", f"{name}: {ref}")
 
+    def test_conformance_caller_pins_one_commit_and_only_reads(self):
+        name = "catylist-conformance.yml"
+        text = (WORKFLOWS / name).read_text()
+        pins = re.findall(r"(?:distributed\.yml@|aems_ref: )(\S+)", text)
+        self.assertEqual(len(pins), 2)
+        self.assertEqual(len(set(pins)), 1)
+        self.assertRegex(pins[0], r"^[0-9a-f]{40}$")
+        self.assertNotIn("write", text)
+        self.assertNotRegex(text, r"(?m)^  (pull_request_target|workflow_run):")
+        self.assertEqual(text, (ROOT / ".github/workflows" / name).read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
